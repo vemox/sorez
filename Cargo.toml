@@ -13,24 +13,9 @@ keywords = ["sysadmin", "self-hosted", "local-first", "homelab", "monitoring"]
 categories = [ "command-line-utilities", "web-programming::http-server", "network-programming", "filesystem", "config", ]
 exclude = [ ".github/", "docs/", "examples/", "tests/fixtures/", "*.png", "*.gif" ]
 
-
-
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
-
-
-
-[lib]
-name = "sorez"
-path = "src/lib.rs"
-
-[[bin]]
-name = "sorez"
-path = "bin/main.rs"
-
-
-
 
 [profile.release]
 lto = "thin"
@@ -38,7 +23,21 @@ codegen-units = 1
 strip = true
 
 
+[lib]
+name = "sorez"
+path = "src/lib.rs"
 
+[[bin]]
+name = "sorezd"
+path = "bin/daemon.rs"
+
+[[bin]]
+name = "sorez"
+path = "bin/main.rs"
+
+
+
+ 
 
 [features]
 default = []
