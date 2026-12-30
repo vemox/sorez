@@ -1,6 +1,6 @@
 [package]
 name = "sorez"
-version = "0.1.0"
+version = "0.0.0"
 edition = "2024"
 authors = ["p1mo <101986259+p1mo@users.noreply.github.com>"]
 description = "Local-first sysadmin platform for managing hosts, services, and backups — no cloud, no telemetry, no noise."
