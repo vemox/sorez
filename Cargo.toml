@@ -2,7 +2,6 @@
 name = "sorez"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.101"
 authors = ["p1mo <101986259+p1mo@users.noreply.github.com>"]
 description = "Local-first sysadmin platform for managing hosts, services, and backups — no cloud, no telemetry, no noise."
 license = "Apache-2.0"
@@ -11,25 +10,16 @@ homepage = "https://github.com/vemox/sorez"
 documentation = "https://docs.rs/sorez"
 readme = "README.md"
 keywords = ["sysadmin", "self-hosted", "local-first", "homelab", "monitoring"]
-categories = [
-    "command-line-utilities",
-    "web-programming::http-server",
-    "network-programming",
-    "filesystem",
-    "config",
-]
-exclude = [
-    ".github/",
-    "docs/",
-    "examples/",
-    "tests/fixtures/",
-    "*.png",
-    "*.gif",
-]
+categories = [ "command-line-utilities", "web-programming::http-server", "network-programming", "filesystem", "config", ]
+exclude = [ ".github/", "docs/", "examples/", "tests/fixtures/", "*.png", "*.gif" ]
+
+
 
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
+
+
 
 [lib]
 name = "sorez"
@@ -37,14 +27,25 @@ path = "src/lib.rs"
 
 [[bin]]
 name = "sorez"
-path = "src/main.rs"
+path = "bin/main.rs"
+
+
+
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+
+
 
 [features]
-default = ["web"]
-web = ["axum", "tokio/full"]
-cli = ["clap"]
-sqlite = ["sqlx/sqlite"]
-postgres = ["sqlx/postgres"]
+default = []
+
+
+
+
 
 [dependencies]
 tracing = "0.1.45"
@@ -52,15 +53,10 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 anyhow = "1.0.105"
 thiserror = "2.0.27"
 
-
 tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros"] }
-
 
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 
 
-[profile.release]
-lto = "thin"
-codegen-units = 1
-strip = true
+
